@@ -59,24 +59,4 @@ const homeSchema = mongoose.Schema({
   },
 });
 
-// homeSchema.pre("findOneAndDelete", async function (next) {
-//   const homeId = this.getQuery()._id;
-//   await Favourite.deleteMany({ homeId: homeId });
-// });
-
 module.exports = mongoose.model("Home", homeSchema);
-
-/**
- * this._id = _id;
-    this.houseName = houseName;
-    this.houseAddr = houseAddr;
-    this.houseImg = houseImg;
-    this.houseDesc = houseDesc;
-    this.housePrice = housePrice;
-
-
-    save()
-    find()
-    findById(homeId)
-    deleteById(homeId)
- */
