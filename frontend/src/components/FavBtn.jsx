@@ -37,7 +37,7 @@ function FavBtn({ homeId, className }) {
         "flex p-2 items-center justify-center rounded-full text-black transition-all duration-300 hover:scale-110 hover:text-[#ff5a5f]"
       }
     >
-      <FaHeart size={22} />
+      <h1 className="text-3xl">🫶🏻</h1>
     </button>
   );
 }
