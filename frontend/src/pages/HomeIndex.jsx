@@ -39,23 +39,60 @@ function Home() {
     <>
       <Navbar />
 
-      <main className="min-h-screen mt-25 max-w-6xl mx-auto px-4 mb-16">
-        <div className="text-center mb-6">
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl">
-            Welcome to{" "}
-            <span className="bg-linear-to-r from-[#ff5a5f] to-[#ff8a8f] bg-clip-text text-transparent">
-              SmartStay
-            </span>
-          </h1>
-        </div>
+      <main className="mx-auto min-h-screen max-w-6xl px-4 pb-12 pt-24 sm:px-6 sm:pb-16 sm:pt-28">
+        <section className="relative mb-8 overflow-hidden rounded-3xl bg-linear-to-br from-rose-50 via-white to-orange-50 px-4 py-8 text-center shadow-sm sm:mb-10 sm:px-10 sm:py-14">
+          <img
+            src="https://static.wixstatic.com/media/5e8642_b4acc99ba71847b5a1e31dc2cd19277e~mv2.png/v1/fill/w_980,h_551,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/5e8642_b4acc99ba71847b5a1e31dc2cd19277e~mv2.png"
+            alt=""
+            // aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover opacity-100"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/55 via-white/30 to-orange-50/45" />
+          <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-rose-100/70 blur-3xl" />
+          <div className="relative">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a5f]">
+              Stay somewhere special
+            </p>
+            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl md:text-5xl">
+              Find your next stay with{" "}
+              <span className="bg-linear-to-r from-[#ff5a5f] to-[#ff8a8f] bg-clip-text text-transparent">
+                SmartStay
+              </span>
+            </h1>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-gray-600 sm:text-base">
+              Explore welcoming homes and find the perfect place for your next
+              getaway.
+            </p>
+          </div>
+        </section>
 
         {loading ? (
           <Loader />
         ) : homes.length === 0 ? (
-          <h2 className="text-center text-lg">No homes available.</h2>
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-6 py-14 text-center">
+            <h2 className="text-xl font-bold text-gray-800">
+              No homes available yet
+            </h2>
+            <p className="mt-2 text-sm text-gray-500">
+              Please check back soon for new stays.
+            </p>
+          </div>
         ) : (
           <>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-2">
+            <div className="mb-4 flex flex-col items-start gap-3 px-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900">
+                  Explore stays
+                </h2>
+                <p className="mt-1 text-sm text-gray-500">
+                  Handpicked places for your next trip
+                </p>
+              </div>
+              {/* <span className="rounded-full bg-rose-50 px-3 py-1 text-sm font-semibold text-[#e84950]">
+                {homes.length} {homes.length === 1 ? "home" : "homes"}
+              </span> */}
+            </div>
+            <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {homes.map((home) => (
                 <li
                   key={home._id}
