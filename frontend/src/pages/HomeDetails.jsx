@@ -31,10 +31,6 @@ function HomeDetails() {
   const [isPaymentOpen, setIsPaymentOpen] = useState(false);
   const navigate = useNavigate();
 
-  const today = new Date().toISOString().split("T")[0];
-  const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000)
-    .toISOString()
-    .split("T")[0];
   const [checkIn, setCheckIn] = useState();
   const [checkOut, setCheckOut] = useState();
   const [guests, setGuests] = useState(1);
@@ -243,6 +239,10 @@ function HomeDetails() {
     );
   }
 
+  const mapQuery = encodeURIComponent(home.houseAddr || "");
+  const mapEmbedUrl = `https://maps.google.com/maps?q=${mapQuery}&output=embed`;
+  const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
   return (
     <>
       <Navbar />
@@ -259,68 +259,55 @@ function HomeDetails() {
           </section>
 
           <section className="mb-10">
-            <div className="group relative overflow-hidden rounded-3xl bg-gray-100 shadow-[0_12px_40px_rgba(0,0,0,0.10)]">
+            <div className="group relative isolate h-112 overflow-hidden rounded-3xl bg-slate-900 shadow-[0_12px_40px_rgba(0,0,0,0.14)] sm:h-128 lg:h-144">
               <img
                 src={home.houseImg}
                 alt={home.houseName}
-                className="h-75 w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] sm:h-107.5 lg:h-130"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
 
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-black/10 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" />
 
-              <div className="absolute top-0 left-0 right-0 p-5 sm:p-7 lg:p-8">
-                <h1 className="truncate text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                  {home.houseName}
-                </h1>
-                <div className="flex flex-col gap-4 text-white sm:flex-row sm:items-end sm:justify-between">
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500">
-                    <div className="flex items-center gap-1.5">
-                      <Star
-                        size={16}
-                        className="fill-amber-400 text-amber-400"
-                      />
-                      <span className="font-semibold text-gray-800">
-                        {home.rating || "New"}
-                      </span>
-                      {home.rating && (
-                        <span className="text-gray-400">/ 5</span>
-                      )}
-                    </div>
-
-                    <span className="hidden h-1 w-1 rounded-full bg-gray-300 sm:block" />
-
-                    <div className="flex min-w-0 items-center gap-1.5">
-                      <MapPin size={16} className="shrink-0 text-[#ff5a5f]" />
-                      <span className="truncate">{home.houseAddr}</span>
-                    </div>
+              <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8 lg:p-10">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/25 px-4 py-2 text-sm font-semibold text-white shadow-sm backdrop-blur-md">
+                    <HomeIcon size={16} />
+                    {home.bhk || "Property"}
                   </div>
 
-                  <div className="absolute top-6 right-6">
+                  <div className="absolute top-8 right-8">
                     <FavBtn homeId={home._id} />
                   </div>
                 </div>
-              </div>
 
-              <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-7 lg:p-8">
-                <div className="flex flex-col gap-4 text-white sm:flex-row sm:items-end sm:justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-white/80">
-                      Starting from
-                    </p>
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                  <div className="min-w-0">
+                    <h1 className="max-w-4xl text-3xl font-extrabold leading-tight tracking-tight text-white drop-shadow-md sm:text-4xl lg:text-5xl">
+                      {home.houseName}
+                    </h1>
 
-                    <div className="mt-1 flex items-end gap-1">
-                      <span className="text-3xl font-bold sm:text-4xl">
-                        ₹{home.housePrice}
-                      </span>
-                      <span className="pb-1 text-sm font-medium text-white/80">
-                        / night
-                      </span>
+                    <div className="mt-4 flex flex-wrap items-center gap-2 text-sm text-white">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/25 px-3 py-2 backdrop-blur-md">
+                        <Star
+                          size={16}
+                          className="fill-amber-400 text-amber-400"
+                        />
+                        <span className="font-semibold">
+                          {home.rating || "New"}
+                        </span>
+                        {home.rating && (
+                          <span className="text-white/70">/ 5</span>
+                        )}
+                      </div>
+
+                      <div className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/20 bg-black/25 px-3 py-2 backdrop-blur-md">
+                        <MapPin size={16} className="shrink-0 text-[#ff8a8f]" />
+                        <span className="max-w-[min(65vw,32rem)] truncate">
+                          {home.houseAddr}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur-md">
-                    <HomeIcon size={17} />
-                    {home.bhk || "Property"}
                   </div>
                 </div>
               </div>
@@ -480,6 +467,44 @@ function HomeDetails() {
                   ))}
                 </div>
               </div>
+
+              <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] sm:p-8">
+                <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#ff5a5f]">
+                      Location
+                    </p>
+                    <h2 className="mt-2 text-xl font-bold text-gray-900 sm:text-2xl">
+                      Find this home
+                    </h2>
+                    <p className="mt-1 flex items-start gap-2 text-sm text-gray-500">
+                      <MapPin
+                        size={16}
+                        className="mt-0.5 shrink-0 text-[#ff5a5f]"
+                      />
+                      <span>{home.houseAddr}</span>
+                    </p>
+                  </div>
+
+                  <a
+                    href={mapLinkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit shrink-0 items-center rounded-xl bg-[#ff5a5f] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ff4b51]"
+                  >
+                    Open in Google Maps
+                  </a>
+                </div>
+
+                <iframe
+                  title={`Map showing ${home.houseName}`}
+                  src={mapEmbedUrl}
+                  loading="lazy"
+                  className="h-72 w-full rounded-2xl border-0 sm:h-96"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </section>
 
               <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-[0_6px_24px_rgba(0,0,0,0.05)] sm:p-8">
                 <div className="mb-5">
