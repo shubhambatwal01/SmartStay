@@ -1,23 +1,20 @@
 import { TailSpin } from "react-loader-spinner";
-import { useState } from "react";
 
 function Loader({ fullscreen = true }) {
-  const [loading] = useState(true);
+  const size = fullscreen ? 80 : 20;
 
   return (
     <div
-      className={
-        fullscreen
-          ? "min-h-screen w-full flex items-center justify-center"
-          : "flex items-center justify-center"
-      }
+      className={`flex items-center justify-center ${
+        fullscreen ? "min-h-screen w-full" : ""
+      }`}
     >
       <TailSpin
-        height={fullscreen ? "100" : "20"}
-        width={fullscreen ? "80" : "20"}
+        height={size}
+        width={size}
         color="#ff5a5f"
         ariaLabel="tail-spin-loading"
-        visible={loading}
+        visible
       />
     </div>
   );
