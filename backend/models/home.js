@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const homeSchema = mongoose.Schema({
   houseName: { type: String, required: true },
@@ -59,4 +59,4 @@ const homeSchema = mongoose.Schema({
   },
 });
 
-module.exports = mongoose.model("Home", homeSchema);
+export default mongoose.model("Home", homeSchema);
