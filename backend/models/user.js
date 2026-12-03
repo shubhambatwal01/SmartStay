@@ -1,4 +1,5 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+import Home from "./home.js";
 
 const userSchema = mongoose.Schema({
   fullName: { type: String, required: true },
@@ -40,7 +41,6 @@ const userSchema = mongoose.Schema({
 
 // When a user is removed, keep their homes but unset the owner field
 userSchema.pre("remove", async function (next) {
-  const Home = require("./home");
   try {
     await Home.updateMany({ owner: this._id }, { $unset: { owner: "" } });
     next();
@@ -49,4 +49,4 @@ userSchema.pre("remove", async function (next) {
   }
 });
 
-module.exports = mongoose.model("User", userSchema);
+export default mongoose.model("User", userSchema);
