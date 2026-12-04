@@ -1,4 +1,4 @@
-exports.isLoggedIn = (req, res, next) => {
+export const isLoggedIn = (req, res, next) => {
   if (!req.session.isLoggedIn || !req.session.user) {
     return res.status(401).json({
       success: false,
@@ -9,6 +9,6 @@ exports.isLoggedIn = (req, res, next) => {
 };
 
 // Error handling middleware
-exports.handleAsyncErrors = (fn) => (req, res, next) => {
+export const handleAsyncErrors = (fn) => (req, res, next) => {
   Promise.resolve(fn(req, res, next)).catch(next);
 };
