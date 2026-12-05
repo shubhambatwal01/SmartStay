@@ -1,10 +1,8 @@
 const nodemailer = require("nodemailer");
 
-let cachedTransporter = null;
-
 const verifyTransporter = (transporter) => {
   return new Promise((resolve) => {
-    transporter.verify((error, success) => {
+    transporter.verify((error) => {
       if (error) {
         console.error("❌ SMTP Connection Failed:", {
           message: error.message,
