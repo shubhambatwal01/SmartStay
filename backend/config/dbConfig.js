@@ -1,5 +1,5 @@
-const mongoose = require("mongoose");
-const os = require("os");
+import mongoose from "mongoose";
+import os from "os";
 
 const connectDb = (app) => {
   const PORT = process.env.PORT || 3000;
@@ -33,4 +33,4 @@ const connectDb = (app) => {
     });
 };
 
-module.exports = connectDb;
+export default connectDb;
