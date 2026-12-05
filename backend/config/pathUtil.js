@@ -1,3 +1,3 @@
-const path = require("path"); // Core Module
+import path from "node:path";
 
-module.exports = path.dirname(require.main.filename);
+export default path.dirname(process.argv[1]);
