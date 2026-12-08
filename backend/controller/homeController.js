@@ -4,7 +4,7 @@ const Booking = require("../models/bookings");
 
 // const RegisteredHomes = [];
 
-exports.getIndexHomes = (req, res, next) => {
+exports.getIndexHomes = (req, res) => {
   Home.find().then((RegisteredHomes) => {
     res.status(200).json({
       success: true,
@@ -17,7 +17,7 @@ exports.getIndexHomes = (req, res, next) => {
   });
 };
 
-exports.getHomes = (req, res, next) => {
+exports.getHomes = (req, res) => {
   Home.find().then((RegisteredHomes) => {
     res.status(200).json({
       success: true,
@@ -29,10 +29,9 @@ exports.getHomes = (req, res, next) => {
     });
   }); //find() function from models/home.js
   // console.log("RegisteredHomes :", RegisteredHomes);
-  //   next();
 };
 
-exports.getFavouriteList = async (req, res, next) => {
+exports.getFavouriteList = async (req, res) => {
   try {
     if (!req.session.user || !req.session.user._id) {
       return res.status(401).json({
