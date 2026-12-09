@@ -15,7 +15,7 @@ const streamUpload = (buffer, folder = "SmartStayHomes") => {
   });
 };
 
-exports.getAddHome = (req, res, next) => {
+exports.getAddHome = (req, res) => {
   res.json({
     message: "Add Home Page",
     pageTitle: "Add Home",
@@ -26,7 +26,7 @@ exports.getAddHome = (req, res, next) => {
   });
 };
 
-exports.getEditHome = async (req, res, next) => {
+exports.getEditHome = async (req, res) => {
   try {
     if (!req.session.user || !req.session.user._id) {
       return res.status(401).json({
@@ -67,7 +67,7 @@ exports.getEditHome = async (req, res, next) => {
   }
 };
 
-exports.getHostHome = async (req, res, next) => {
+exports.getHostHome = async (req, res) => {
   try {
     if (!req.session.user || !req.session.user._id) {
       return res.status(401).json({
@@ -99,7 +99,7 @@ exports.getHostHome = async (req, res, next) => {
   }
 };
 
-exports.getHostBookings = async (req, res, next) => {
+exports.getHostBookings = async (req, res) => {
   try {
     if (!req.session.user || !req.session.user._id) {
       return res.status(401).json({
@@ -305,7 +305,7 @@ exports.postEditHome = async (req, res) => {
   }
 };
 
-exports.postDeleteHome = async (req, res, next) => {
+exports.postDeleteHome = async (req, res) => {
   try {
     if (!req.session.user || !req.session.user._id) {
       return res.status(401).json({
